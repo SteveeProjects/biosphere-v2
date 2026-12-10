@@ -1,0 +1,308 @@
+@import "@fontsource/be-vietnam-pro/latin-400.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-400.css";
+@import "@fontsource/be-vietnam-pro/latin-600.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-600.css";
+@import "@fontsource/be-vietnam-pro/latin-800.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-800.css";
+@import "tailwindcss";
+
+/* ---------- Design tokens: Cinematic Nature Exploration ---------- */
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-forest: #0b1915;
+  --color-forest-2: #142820;
+  --color-forest-3: #1c3a2e;
+  --color-leaf: #bce8a5;
+  --color-leaf-dim: #8fc57a;
+  --color-teal: #5fd0c0;
+  --color-ocean: #4a9fc7;
+  --color-sand: #e8c987;
+  --color-ivory: #f4f7f2;
+  --color-mist: #a8bdb0;
+  --color-line: rgb(244 247 242 / 0.14);
+
+  --ease-out-soft: cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+
+/* ---------- Base ---------- */
+html {
+  /* Cỡ chữ gốc co giãn theo màn hình: dễ đọc trên máy chiếu 1920×1080 */
+  font-size: clamp(16px, 0.35vw + 12.5px, 21px);
+  -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
+}
+
+html[data-presentation="on"] {
+  font-size: clamp(17px, 0.45vw + 13px, 24px);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-forest);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+::selection {
+  background: rgb(188 232 165 / 0.35);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-leaf);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Thanh cuộn mảnh */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(168 189 176 / 0.4) transparent;
+}
+
+/* ---------- Component classes ---------- */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    min-width: 2.75rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    transition:
+      background-color 0.2s var(--ease-out-soft),
+      border-color 0.2s var(--ease-out-soft),
+      box-shadow 0.25s var(--ease-out-soft),
+      transform 0.2s var(--ease-out-soft),
+      opacity 0.2s;
+  }
+  .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn-primary {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #d3f3c2 0%, #bce8a5 55%, #a8dd8e 100%);
+    color: #0b1915;
+    font-weight: 700;
+    box-shadow:
+      0 10px 30px rgb(188 232 165 / 0.24),
+      inset 0 1px 0 rgb(255 255 255 / 0.45);
+  }
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 28%, rgb(255 255 255 / 0.42) 46%, transparent 64%);
+    transform: translateX(-130%);
+    transition: transform 0.65s var(--ease-out-soft);
+    pointer-events: none;
+  }
+  .btn-primary:hover:not(:disabled)::after {
+    transform: translateX(130%);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #dcf7cc 0%, #cdf0bb 55%, #b8e8a0 100%);
+    box-shadow:
+      0 14px 36px rgb(188 232 165 / 0.32),
+      inset 0 1px 0 rgb(255 255 255 / 0.5);
+  }
+  .btn-primary:disabled {
+    background: rgb(244 247 242 / 0.14);
+    color: #a8bdb0;
+  }
+  .btn-ghost {
+    border: 1px solid rgb(244 247 242 / 0.3);
+    color: var(--color-ivory);
+    background: rgb(11 25 21 / 0.4);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    border-color: var(--color-leaf);
+    background: rgb(188 232 165 / 0.1);
+  }
+  .eyebrow {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-leaf);
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    border: 1px solid rgb(244 247 242 / 0.22);
+    background: rgb(11 25 21 / 0.62);
+    color: var(--color-ivory);
+    transition:
+      background-color 0.2s,
+      border-color 0.2s;
+  }
+  .icon-btn:hover {
+    border-color: var(--color-leaf);
+    background: rgb(20 40 32 / 0.9);
+  }
+}
+
+/* ---------- Motion ---------- */
+@keyframes kenburns {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.14) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes kenburns-soft {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.kenburns {
+  animation: kenburns 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.kenburns-soft {
+  animation: kenburns-soft 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.drift {
+  animation: drift 5s ease-in-out infinite alternate;
+}
+
+/* Bụi sáng bay lên */
+@keyframes mote-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--mote-opacity, 0.4);
+  }
+  82% {
+    opacity: var(--mote-opacity, 0.4);
+  }
+  100% {
+    transform: translate3d(var(--drift, 20px), -108vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.mote {
+  position: absolute;
+  bottom: -6vh;
+  border-radius: 999px;
+  box-shadow: 0 0 8px currentColor;
+  animation-name: mote-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* Quầng sáng nền chuyển động rất chậm */
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(7%, -5%, 0) scale(1.09);
+  }
+  100% {
+    transform: translate3d(-6%, 6%, 0) scale(0.95);
+  }
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(55px);
+  mix-blend-mode: screen;
+  animation: aurora-drift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Nhịp thở nhẹ cho vòng điểm / huy hiệu */
+@keyframes soft-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgb(188 232 165 / 0.3);
+  }
+  50% {
+    transform: scale(1.025);
+    box-shadow: 0 0 0 12px rgb(188 232 165 / 0);
+  }
+}
+
+.soft-breathe {
+  animation: soft-breathe 3.2s ease-in-out infinite;
+}
+
+/* Tắt chuyển động: theo cài đặt của giáo viên hoặc theo hệ điều hành */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Chế độ trình chiếu: tăng vùng bấm */
+html[data-presentation="on"] .btn {
+  min-height: 3.5rem;
+}
